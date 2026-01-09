@@ -85,3 +85,5 @@ passport: automatiza fluxo de autentição que são comuns em aplicações web
 14 - Adicionar DDD
 - pnpm i -D @faker-js/faker
 - pnpm i dayjs
+
+15 - Criar Infra tudo que é especifico da camada externa

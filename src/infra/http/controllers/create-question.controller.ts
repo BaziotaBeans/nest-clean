@@ -1,12 +1,12 @@
 import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '@nestjs/passport';
-import { JwtAuthGuard } from '@/auth/jwt-auth.guard';
-import { PrismaService } from '@/prisma/prisma.service';
+import { JwtAuthGuard } from '@/infra/auth/jwt-auth.guard';
+import { PrismaService } from '@/infra/prisma/prisma.service';
 import type { Request } from 'express';
-import { CurrentUser } from '@/auth/current-user-decorator';
-import type { UserPayload } from '@/auth/jwt.strategy';
+import { CurrentUser } from '@/infra/auth/current-user-decorator';
+import type { UserPayload } from '@/infra/auth/jwt.strategy';
 import { z } from 'zod';
-import { ZodValidationPipe } from '@/pipes/zod-validation-pipe';
+import { ZodValidationPipe } from '@/infra/http/pipes/zod-validation-pipe';
 
 const createQuestionBodySchema = z.object({
   title: z.string(),
