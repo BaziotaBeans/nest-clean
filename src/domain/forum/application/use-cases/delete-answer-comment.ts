@@ -1,7 +1,7 @@
-import { Either, left, right } from "@/core/either";
-import { AnswerCommentsRepository } from "@/domain/forum/application/repositories/answer-comments-repository";
-import { NotAllowedError } from "@/domain/forum/application/use-cases/errors/not-allowed-error";
-import { ResourceNotFoundError } from "@/domain/forum/application/use-cases/errors/resource-not-found-error";
+import { Either, left, right } from '@/core/either';
+import { AnswerCommentsRepository } from '@/domain/forum/application/repositories/answer-comments-repository';
+import { NotAllowedError } from '@/domain/forum/application/use-cases/errors/not-allowed-error';
+import { ResourceNotFoundError } from '@/domain/forum/application/use-cases/errors/resource-not-found-error';
 
 interface DeleteAnswerCommentUseCaseRequest {
   authorId: string;
@@ -20,9 +20,8 @@ export class DeleteAnswerCommentUseCase {
     authorId,
     answerCommentId,
   }: DeleteAnswerCommentUseCaseRequest): Promise<DeleteAnswerCommentUseCaseResponse> {
-    const answerComment = await this.answerCommentsRepository.findById(
-      answerCommentId
-    );
+    const answerComment =
+      await this.answerCommentsRepository.findById(answerCommentId);
 
     if (!answerComment) {
       return left(new ResourceNotFoundError());

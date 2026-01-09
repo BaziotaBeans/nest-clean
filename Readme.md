@@ -81,3 +81,7 @@ passport: automatiza fluxo de autentição que são comuns em aplicações web
 - instalar: pnpm i supertest -D
 - instalar: pnpm i @types/supertest -D
 - REPO: (https://github.com/matheushdmoreira/ignite-nodejs-05-nest-clean)
+
+14 - Adicionar DDD
+- pnpm i -D @faker-js/faker
+- pnpm i dayjs

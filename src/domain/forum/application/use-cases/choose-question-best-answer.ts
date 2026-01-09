@@ -1,9 +1,9 @@
-import { AnswersRepository } from "../repositories/answers-repository";
-import { Question } from "@/domain/forum/enterprise/entities/question";
-import { QuestionsRepository } from "@/domain/forum/application/repositories/questions-repository";
-import { Either, left, right } from "@/core/either";
-import { ResourceNotFoundError } from "@/domain/forum/application/use-cases/errors/resource-not-found-error";
-import { NotAllowedError } from "@/domain/forum/application/use-cases/errors/not-allowed-error";
+import { AnswersRepository } from '../repositories/answers-repository';
+import { Question } from '@/domain/forum/enterprise/entities/question';
+import { QuestionsRepository } from '@/domain/forum/application/repositories/questions-repository';
+import { Either, left, right } from '@/core/either';
+import { ResourceNotFoundError } from '@/domain/forum/application/use-cases/errors/resource-not-found-error';
+import { NotAllowedError } from '@/domain/forum/application/use-cases/errors/not-allowed-error';
 
 interface ChooseQuestionBestAnswerUseCaseRequest {
   authorId: string;
@@ -20,7 +20,7 @@ type ChooseQuestionBestAnswerUseCaseResponse = Either<
 export class ChooseQuestionBestAnswerUseCase {
   constructor(
     private questionsRepository: QuestionsRepository,
-    private answersRepository: AnswersRepository
+    private answersRepository: AnswersRepository,
   ) {}
 
   async execute({
@@ -34,7 +34,7 @@ export class ChooseQuestionBestAnswerUseCase {
     }
 
     const question = await this.questionsRepository.findById(
-      answer.questionId.toString()
+      answer.questionId.toString(),
     );
 
     if (!question) {

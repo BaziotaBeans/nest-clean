@@ -1,6 +1,6 @@
-import { Either, right } from "@/core/either";
-import { AnswersRepository } from "../repositories//answers-repository";
-import { Answer } from "@/domain/forum/enterprise/entities/answer";
+import { Either, right } from '@/core/either';
+import { AnswersRepository } from '../repositories//answers-repository';
+import { Answer } from '@/domain/forum/enterprise/entities/answer';
 
 interface FetchQuestionAnswersUseCaseRequest {
   questionId: string;
@@ -23,7 +23,7 @@ export class FetchQuestionAnswersUseCase {
   }: FetchQuestionAnswersUseCaseRequest): Promise<FetchQuestionAnswersUseCaseResponse> {
     const answers = await this.answersRepository.findManyByQuestionId(
       questionId,
-      { page }
+      { page },
     );
 
     return right({
