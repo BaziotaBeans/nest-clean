@@ -87,3 +87,6 @@ passport: automatiza fluxo de autentição que são comuns em aplicações web
 - pnpm i dayjs
 
 15 - Criar Infra tudo que é especifico da camada externa
+
+16 - Após alterar o schema.prisma rodar: 
+- pnpm prisma migrate dev
