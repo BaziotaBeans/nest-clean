@@ -4,6 +4,8 @@ import { FetchRecentQuestionsController } from './controllers/fetch-recent-quest
 import { CreateAccountController } from './controllers/create-account.controller';
 import { AuthenticateController } from './controllers/authenticate.controller';
 import { DatabaseModule } from '../database/database.module';
+import { CreateQuestionUseCase } from '@/domain/forum/application/use-cases/create-question';
+import { FetchRecentQuestionsUseCase } from '@/domain/forum/application/use-cases/fetch-recent-questions';
 @Module({
   imports: [DatabaseModule],
   controllers: [
@@ -12,5 +14,6 @@ import { DatabaseModule } from '../database/database.module';
     CreateQuestionController,
     FetchRecentQuestionsController,
   ],
+  providers: [CreateQuestionUseCase, FetchRecentQuestionsUseCase],
 })
 export class HttpModule {}
