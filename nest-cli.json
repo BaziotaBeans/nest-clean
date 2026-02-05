@@ -4,6 +4,7 @@
   "sourceRoot": "src",
   "entryFile": "infra/main",
   "compilerOptions": {
+    "builder": "swc",
     "deleteOutDir": true,
     "assets": [
       {
